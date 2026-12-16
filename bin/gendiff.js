@@ -1,6 +1,7 @@
 ﻿#!/usr/bin/env node
 
 import { parseArgs } from "node:util";
+import genDiff from "../src/index.js";
 
 const options = {
   help: {
@@ -38,3 +39,7 @@ if (values.version) {
   console.log("1.0.0");
   process.exit(0);
 }
+
+const [filepath1, filepath2] = positionals;
+const diff = genDiff(filepath1, filepath2);
+console.log(diff);
